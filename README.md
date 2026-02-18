@@ -31,3 +31,43 @@ A scalable ecommerce backend built with NestJS, MySQL, and TypeORM.
 
 ## 📂 Project Structure
 
+```
+src/
+│
+├── auth/
+│   ├── dto/
+│   │   ├── CreatedUser.dto.ts
+│   │   └── LoginUser.dto.ts
+│   ├── auth.controller.ts
+│   ├── auth.service.ts
+│   └── auth.module.ts
+│
+├── users/
+│   ├── dto/
+│   ├── entities/
+│   │   └── user.entity.ts
+│   ├── users.controller.ts
+│   ├── users.service.ts
+│   └── users.module.ts
+│
+├── mail/
+│   ├── mail.service.ts
+│   └── mail.module.ts
+│
+├── utility/
+│   └── common/
+│       └── user-roles.enum.ts
+│
+├── app.module.ts
+└── main.ts
+```
+
+---
+
+
+## ⚙️ Installation
+
+```bash
+npm install
+
+
