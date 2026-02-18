@@ -1,0 +1,44 @@
+import { Logger, Module, OnModuleInit } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { DataSource } from 'typeorm';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
+import { MailModule } from './mail/mail.module';
+
+@Module({
+  imports: [
+    TypeOrmModule.forRoot({
+      type:'mysql',
+      host:'127.0.0.1',
+      port:3306,
+      username:'root',
+      password:'SaurabhMaiti',
+      database:'Ecommerce_Db',
+      autoLoadEntities: true,
+      synchronize:true
+    }),
+    UsersModule,
+    AuthModule,
+    MailModule
+  ],
+  controllers: [AppController],
+  providers: [AppService],
+})
+
+export class AppModule implements OnModuleInit {
+  private readonly logger = new Logger(AppModule.name);
+
+  constructor(private dataSource: DataSource) {}
+
+  async onModuleInit() {
+    try {
+      if (this.dataSource.isInitialized) {
+        this.logger.log('Database connected successfully');
+      }
+    } catch (error) {
+      this.logger.error('Database connection failed', error);
+    }
+  }
+}
