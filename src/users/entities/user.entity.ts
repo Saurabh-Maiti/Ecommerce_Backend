@@ -1,5 +1,12 @@
-import { UserRoles } from "src/utility/common/user-roles.enum";
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, Timestamp, UpdateDateColumn } from "typeorm";
+import { UserRoles } from 'src/utility/common/user-roles.enum';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+  Timestamp,
+  UpdateDateColumn,
+} from 'typeorm';
 
 @Entity('users')
 export class UserEntity {
@@ -23,19 +30,23 @@ export class UserEntity {
   role!: UserRoles;
 
   @Column()
-  isEmailVerified!:boolean;
+  isEmailVerified!: boolean;
 
-@Column({ type: 'varchar', nullable: true })
-emailOtp!: string | null;
+  @Column({ type: 'varchar', nullable: true })
+  emailOtp!: string | null;
 
-@Column({ type: 'bigint', nullable: true })
-otpExpiry!: number | null;
-
+  @Column({ type: 'bigint', nullable: true })
+  otpExpiry!: number | null;
 
   @CreateDateColumn()
-  createdAt!:Timestamp;
+  createdAt!: Timestamp;
 
   @UpdateDateColumn()
-  updatedAt!:Timestamp;
+  updatedAt!: Timestamp;
 
+  @Column({ type: 'varchar', nullable: true })
+  passwordResetToken!: string | null;
+
+  @Column({ type: 'timestamp', nullable: true })
+  passwordResetExpires!: Date | null;
 }

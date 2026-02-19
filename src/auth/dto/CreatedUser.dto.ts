@@ -1,10 +1,10 @@
-import { IsEmail, IsString } from "class-validator";
+import { IsEmail, IsString } from 'class-validator';
 
-export class CreatedUserDto{
-    @IsString()
-    name!:string;
-    @IsEmail()
-    email!:string;
-    @IsString()
-    password!:string;
+export class CreatedUserDto {
+  @IsString()
+  name!: string;
+  @IsEmail()
+  email!: string;
+  @IsString()
+  password!: string;
 }

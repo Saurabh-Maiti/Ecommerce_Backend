@@ -31,7 +31,7 @@ import { APP_GUARD } from '@nestjs/core';
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
     },*/
-    AppService
+    AppService,
   ],
 })
 export class AppModule implements OnModuleInit {

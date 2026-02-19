@@ -21,15 +21,21 @@ export class UsersService {
     });
   }
   async findById(id: number) {
-  const user = await this.userRepository.findOne({
-    where: { id },
-  });
+    const user = await this.userRepository.findOne({
+      where: { id },
+    });
 
-  if (!user) return null;
+    if (!user) return null;
 
-  const { password, ...safeUser } = user;
-  return safeUser;
-}
-
-  
+    const { password, ...safeUser } = user;
+    return safeUser;
+  }
+  async saveData(user: UserEntity) {
+    return this.userRepository.save(user);
+  }
+  async findByToken(token: string) {
+    return this.userRepository.findOne({
+      where: { passwordResetToken: token },
+    });
+  }
 }

@@ -11,13 +11,12 @@ import { AuthGuard } from './guards/auth.guard';
     forwardRef(() => UsersModule),
     MailModule,
     JwtModule.register({
-      secret: "ThisIsASecretKey",
-      signOptions: { expiresIn: "30d" },
+      secret: 'ThisIsASecretKey',
+      signOptions: { expiresIn: '30d' },
     }),
   ],
   providers: [AuthService, AuthGuard],
   controllers: [AuthController],
-  exports: [JwtModule, AuthGuard]
+  exports: [JwtModule, AuthGuard],
 })
-export class AuthModule { }
-
+export class AuthModule {}
