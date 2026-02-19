@@ -20,5 +20,16 @@ export class UsersService {
       where: { email },
     });
   }
+  async findById(id: number) {
+  const user = await this.userRepository.findOne({
+    where: { id },
+  });
+
+  if (!user) return null;
+
+  const { password, ...safeUser } = user;
+  return safeUser;
+}
+
   
 }
