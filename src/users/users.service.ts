@@ -14,7 +14,6 @@ export class UsersService {
     const user = this.userRepository.create(data);
     return this.userRepository.save(user);
   }
-
   async findEmail(email: string) {
     return this.userRepository.findOne({
       where: { email },
