@@ -49,17 +49,6 @@ export class AuthService {
     return {
       message:"Please Check your email for OTP Verification"
     }
-
-    const payload = {
-      sub: user.id,
-      email: user.email,
-      role: user.role,
-    };
-    const accessToken=this.jwtService.signAsync(payload);
-    return {
-      message: 'User registered successfully',
-      access_token: await accessToken,
-    };
   }
 
   async login(loginUserDto:LoginUserDto) {
@@ -118,8 +107,7 @@ export class AuthService {
   user.emailOtp = null;
   user.otpExpiry = null;
 
-  await this.userService.create(user); // save updated user
-
+  await this.userService.create(user); 
   const payload = {
     sub: user.id,
     email: user.email,

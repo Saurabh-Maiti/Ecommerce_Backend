@@ -6,13 +6,16 @@ import { JwtModule } from '@nestjs/jwt';
 import { MailModule } from 'src/mail/mail.module';
 
 @Module({
-  imports:[UsersModule,MailModule,
+  imports: [
+    UsersModule,
+    MailModule,
     JwtModule.register({
-      secret:"ThisIsASecretKey",
-      signOptions:{expiresIn:"30d"}
-    })
+      secret: "ThisIsASecretKey",
+      signOptions: { expiresIn: "30d" },
+    }),
   ],
-  providers: [AuthService],
-  controllers: [AuthController]
+  providers: [AuthService,],
+  controllers: [AuthController],
+  exports: [JwtModule], // 👈 EXPORT THESE
 })
-export class AuthModule {}
+export class AuthModule { }

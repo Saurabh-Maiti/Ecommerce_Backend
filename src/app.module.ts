@@ -6,27 +6,34 @@ import { DataSource } from 'typeorm';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { MailModule } from './mail/mail.module';
-
+import { APP_GUARD } from '@nestjs/core';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type:'mysql',
-      host:'127.0.0.1',
-      port:3306,
-      username:'root',
-      password:'SaurabhMaiti',
-      database:'Ecommerce_Db',
+      type: 'mysql',
+      host: '127.0.0.1',
+      port: 3306,
+      username: 'root',
+      password: 'SaurabhMaiti',
+      database: 'Ecommerce_Db',
       autoLoadEntities: true,
-      synchronize:true
+      synchronize: true,
     }),
     UsersModule,
     AuthModule,
-    MailModule
+    MailModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    /*
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },*/
+    AppService
+  ],
 })
-
 export class AppModule implements OnModuleInit {
   private readonly logger = new Logger(AppModule.name);
 
