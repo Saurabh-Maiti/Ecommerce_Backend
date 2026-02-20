@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { AuthGuard } from 'src/auth/guards/auth.guard';
 import { Roles } from 'src/common/decorators/roles.decorator';
 import { UserRoles } from 'src/common/Enums/user-roles.enum';
@@ -45,4 +45,27 @@ export class ProductsController {
       data: product,
     };
   }
+
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(UserRoles.Admin,UserRoles.User)
+  @Get('get-all-products')
+  async getAllProducts(){
+    const products=await this.productService.getAllProducts();
+    return {
+      message:"Products retrieved successfully",
+      data:products
+    }
+  }
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(UserRoles.Admin,UserRoles.User)
+  @Get(':id')
+  async getProductById(@Param('id') id:number){
+    const product=await this.productService.getProductById(id);
+    return {
+      message:"Product retrieved successfully",
+      data:product
+    }
+  }
 }
+
+

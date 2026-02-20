@@ -54,4 +54,19 @@ export class ProductsService {
     product.stock-=stock;
     return this.productRepository.save(product);
   }
+  
+  async getAllProducts(){
+    return this.productRepository.find();
+  }
+
+  async getProductById(id:number)
+    {
+        const product=await this.productRepository.findOne({
+            where:{id}
+        })
+        if(!product){
+            throw new BadRequestException('Product not found');
+        }
+        return product;
+    }
 }
