@@ -1,4 +1,4 @@
-import { UserRoles } from 'src/utility/common/user-roles.enum';
+import { UserRoles } from 'src/common/Enums/user-roles.enum';
 import {
   Column,
   CreateDateColumn,
