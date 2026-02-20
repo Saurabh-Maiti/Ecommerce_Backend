@@ -5,6 +5,7 @@ import { ProductEntity } from './entities/product.entity';
 import { Repository } from 'typeorm';
 import { AddStockDto } from './dto/AddStock.dto';
 import { ReduceStockDto } from './dto/ReduceStock.dto';
+import { UpdateProductDto } from './dto/UpdateProduct.dto';
 
 @Injectable()
 export class ProductsService {
@@ -40,33 +41,46 @@ export class ProductsService {
     return this.productRepository.save(product);
   }
 
-  async reduceStock(reduceStockDto:ReduceStockDto){
-    const{sku,stock}=reduceStockDto;
-    const product=await this.productRepository.findOne({
-        where:{sku}
-    })
-    if(!product){
-        throw new BadRequestException('Product not found');
+  async reduceStock(reduceStockDto: ReduceStockDto) {
+    const { sku, stock } = reduceStockDto;
+    const product = await this.productRepository.findOne({
+      where: { sku },
+    });
+    if (!product) {
+      throw new BadRequestException('Product not found');
     }
-    if(product.stock<stock){
-        throw new BadRequestException('Insufficient stock');
+    if (product.stock < stock) {
+      throw new BadRequestException('Insufficient stock');
     }
-    product.stock-=stock;
+    product.stock -= stock;
     return this.productRepository.save(product);
   }
-  
-  async getAllProducts(){
+
+  async getAllProducts() {
     return this.productRepository.find();
   }
 
-  async getProductById(id:number)
-    {
-        const product=await this.productRepository.findOne({
-            where:{id}
-        })
-        if(!product){
-            throw new BadRequestException('Product not found');
-        }
-        return product;
+  async getProductById(id: number) {
+    const product = await this.productRepository.findOne({
+      where: { id },
+    });
+    if (!product) {
+      throw new BadRequestException('Product not found');
     }
+    return product;
+  }
+
+  async updateProduct(id: number, updateProductDto: UpdateProductDto) {
+    const product = await this.productRepository.findOne({
+      where: { id },
+    });
+
+    if (!product) {
+      throw new BadRequestException('Product not found');
+    }
+
+    Object.assign(product, updateProductDto);
+
+    return this.productRepository.save(product);
+  }
 }

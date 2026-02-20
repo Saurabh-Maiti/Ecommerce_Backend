@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthGuard } from 'src/auth/guards/auth.guard';
 import { Roles } from 'src/common/decorators/roles.decorator';
 import { UserRoles } from 'src/common/Enums/user-roles.enum';
@@ -7,6 +15,7 @@ import { CreateProductDto } from './dto/CreateProduct.dto';
 import { ProductsService } from './products.service';
 import { AddStockDto } from './dto/AddStock.dto';
 import { ReduceStockDto } from './dto/ReduceStock.dto';
+import { UpdateProductDto } from './dto/UpdateProduct.dto';
 
 @Controller('products')
 export class ProductsController {
@@ -47,25 +56,42 @@ export class ProductsController {
   }
 
   @UseGuards(AuthGuard, RolesGuard)
-  @Roles(UserRoles.Admin,UserRoles.User)
+  @Roles(UserRoles.Admin, UserRoles.User)
   @Get('get-all-products')
-  async getAllProducts(){
-    const products=await this.productService.getAllProducts();
+  async getAllProducts() {
+    const products = await this.productService.getAllProducts();
     return {
-      message:"Products retrieved successfully",
-      data:products
-    }
+      message: 'Products retrieved successfully',
+      data: products,
+    };
   }
+  
   @UseGuards(AuthGuard, RolesGuard)
-  @Roles(UserRoles.Admin,UserRoles.User)
+  @Roles(UserRoles.Admin, UserRoles.User)
   @Get(':id')
-  async getProductById(@Param('id') id:number){
-    const product=await this.productService.getProductById(id);
+  async getProductById(@Param('id') id: number) {
+    const product = await this.productService.getProductById(id);
     return {
-      message:"Product retrieved successfully",
-      data:product
-    }
+      message: 'Product retrieved successfully',
+      data: product,
+    };
+  }
+
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(UserRoles.Admin)
+  @Patch(':id')
+  async updateProduct(
+    @Param('id') id: number,
+    @Body() updateProductDto: UpdateProductDto,
+  ) {
+    const product = await this.productService.updateProduct(
+      Number(id),
+      updateProductDto,
+    );
+
+    return {
+      message: 'Product updated successfully',
+      data: product,
+    };
   }
 }
-
-
