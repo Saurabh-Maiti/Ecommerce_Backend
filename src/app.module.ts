@@ -9,6 +9,7 @@ import { MailModule } from './mail/mail.module';
 import { APP_GUARD } from '@nestjs/core';
 import { ProductsModule } from './products/products.module';
 import { OrderModule } from './order/order.module';
+import { CartModule } from './cart/cart.module';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
@@ -26,6 +27,7 @@ import { OrderModule } from './order/order.module';
     MailModule,
     ProductsModule,
     OrderModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [

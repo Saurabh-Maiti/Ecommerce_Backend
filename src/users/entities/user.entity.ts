@@ -1,8 +1,10 @@
+import { CartEntity } from 'src/cart/entities/cart.entity';
 import { UserRoles } from 'src/common/Enums/user-roles.enum';
 import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToOne,
   PrimaryGeneratedColumn,
   Timestamp,
   UpdateDateColumn,
@@ -49,4 +51,7 @@ export class UserEntity {
 
   @Column({ type: 'timestamp', nullable: true })
   passwordResetExpires!: Date | null;
+
+  @OneToOne(() => CartEntity, (cart) => cart.user)
+  cart!: CartEntity;
 }
