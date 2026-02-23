@@ -10,8 +10,13 @@ import { APP_GUARD } from '@nestjs/core';
 import { ProductsModule } from './products/products.module';
 import { OrderModule } from './order/order.module';
 import { CartModule } from './cart/cart.module';
+import { PaymentModule } from './payment/payment.module';
+import { ConfigModule } from '@nestjs/config';
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal:true
+    }),
     TypeOrmModule.forRoot({
       type: 'mysql',
       host: '127.0.0.1',
@@ -28,6 +33,7 @@ import { CartModule } from './cart/cart.module';
     ProductsModule,
     OrderModule,
     CartModule,
+    PaymentModule,
   ],
   controllers: [AppController],
   providers: [
