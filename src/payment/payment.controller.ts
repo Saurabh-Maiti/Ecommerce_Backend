@@ -7,7 +7,6 @@ import {
 } from '@nestjs/common';
 import { PaymentService } from './payment.service';
 import { AuthGuard } from 'src/auth/guards/auth.guard';
-import { Request } from 'express';
 
 @Controller('payments')
 export class PaymentController {
