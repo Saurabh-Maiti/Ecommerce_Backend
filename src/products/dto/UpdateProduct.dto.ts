@@ -8,7 +8,6 @@ import {
 import { Type } from 'class-transformer';
 
 export class UpdateProductDto {
-
   @IsOptional()
   @IsString()
   name?: string;
@@ -23,5 +22,4 @@ export class UpdateProductDto {
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0)
   price?: number;
-
 }

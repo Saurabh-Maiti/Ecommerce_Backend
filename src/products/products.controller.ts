@@ -65,7 +65,7 @@ export class ProductsController {
       data: products,
     };
   }
-  
+
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(UserRoles.Admin, UserRoles.User)
   @Get(':id')

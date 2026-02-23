@@ -1,9 +1,4 @@
-import {
-  IsString,
-  IsNumber,
-  IsNotEmpty,
-  Min,
-} from 'class-validator';
+import { IsString, IsNumber, IsNotEmpty, Min } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class AddStockDto {

@@ -1,12 +1,7 @@
-import {
-  IsString,
-  IsNumber,
-  IsNotEmpty,
-  Min,
-} from 'class-validator';
+import { IsString, IsNumber, IsNotEmpty, Min } from 'class-validator';
 import { Type } from 'class-transformer';
 
-export class ReduceStockDto{
+export class ReduceStockDto {
   @IsString()
   @IsNotEmpty()
   sku: string;

@@ -10,7 +10,6 @@ import {
 import { UserEntity } from 'src/users/entities/user.entity';
 import { CartItemEntity } from './cart-Item.entity';
 
-
 @Entity('carts')
 export class CartEntity {
   @PrimaryGeneratedColumn()

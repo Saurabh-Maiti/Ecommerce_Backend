@@ -8,7 +8,6 @@ import {
 import { Type } from 'class-transformer';
 
 export class CreateProductDto {
-
   @IsString()
   @IsNotEmpty()
   name: string;
@@ -31,5 +30,4 @@ export class CreateProductDto {
   @IsNumber()
   @Min(0)
   stock: number;
-
 }

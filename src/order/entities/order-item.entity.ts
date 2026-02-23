@@ -13,15 +13,14 @@ import { OrderEntity } from './order.entity';
 
 @Entity('order_items')
 export class OrderItemEntity {
-
   @PrimaryGeneratedColumn()
   id: number;
 
-@ManyToOne(() => OrderEntity, order => order.items, { onDelete: 'CASCADE' })
-order: OrderEntity;
+  @ManyToOne(() => OrderEntity, (order) => order.items, { onDelete: 'CASCADE' })
+  order: OrderEntity;
 
-@ManyToOne(() => ProductEntity)
-product: ProductEntity;
+  @ManyToOne(() => ProductEntity)
+  product: ProductEntity;
 
   @Column()
   quantity: number;

@@ -1,6 +1,11 @@
-import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from "@nestjs/common";
-import { Reflector } from "@nestjs/core";
-import { UserRoles } from "../Enums/user-roles.enum";
+import {
+  CanActivate,
+  ExecutionContext,
+  ForbiddenException,
+  Injectable,
+} from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { UserRoles } from '../Enums/user-roles.enum';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
@@ -24,9 +29,7 @@ export class RolesGuard implements CanActivate {
     const hasRole = requiredRoles.includes(user.role);
 
     if (!hasRole) {
-      throw new ForbiddenException(
-        'Only admin can access this route',
-      );
+      throw new ForbiddenException('Only admin can access this route');
     }
 
     return true;

@@ -59,7 +59,7 @@ export class PaymentService {
       })),
 
       metadata: {
-        orderId: order.id.toString(), 
+        orderId: order.id.toString(),
       },
 
       success_url: 'http://localhost:3000/payment-success',
@@ -69,5 +69,28 @@ export class PaymentService {
     return {
       url: session.url,
     };
+  }
+
+  async handleSuccessfulPayment(orderId: number) {
+    const order = await this.orderRepository.findOne({
+      where: { id: orderId },
+    });
+
+    if (!order) {
+      console.log('Order not found during webhook');
+      return;
+    }
+
+    // Prevent duplicate updates (important)
+    if (order.status === OrderStatus.Paid) {
+      console.log('Order already marked as paid');
+      return;
+    }
+
+    order.status = OrderStatus.Paid;
+
+    await this.orderRepository.save(order);
+
+    console.log(`Order ${orderId} marked as PAID`);
   }
 }

@@ -6,11 +6,8 @@ import { OrderEntity } from 'src/order/entities/order.entity';
 import { AuthModule } from 'src/auth/auth.module';
 
 @Module({
-  imports:[
-    TypeOrmModule.forFeature([OrderEntity]),
-    AuthModule
-  ],
+  imports: [TypeOrmModule.forFeature([OrderEntity]), AuthModule],
   providers: [PaymentService],
-  controllers: [PaymentController]
+  controllers: [PaymentController],
 })
 export class PaymentModule {}

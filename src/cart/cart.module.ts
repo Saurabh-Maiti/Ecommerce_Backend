@@ -9,8 +9,16 @@ import { UserEntity } from 'src/users/entities/user.entity';
 import { AuthModule } from 'src/auth/auth.module';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([CartEntity,CartItemEntity,ProductEntity,UserEntity]),AuthModule],
+  imports: [
+    TypeOrmModule.forFeature([
+      CartEntity,
+      CartItemEntity,
+      ProductEntity,
+      UserEntity,
+    ]),
+    AuthModule,
+  ],
   providers: [CartService],
-  controllers: [CartController]
+  controllers: [CartController],
 })
 export class CartModule {}
